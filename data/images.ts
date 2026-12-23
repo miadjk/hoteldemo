@@ -34,4 +34,7 @@ export const images = {
 
 export type ImageName = keyof typeof images;
 
-export const imageSrc = (name: ImageName) => `/images/${name}.webp`;
+/** Next.js does not add basePath to image paths, so it is added here. */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+export const imageSrc = (name: ImageName) => `${basePath}/images/${name}.webp`;
