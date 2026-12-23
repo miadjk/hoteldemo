@@ -9,7 +9,7 @@ npm run build    # static site in /out, ready for any static host
 ```
 
 - **Content:** `/data` holds rooms, rates, dining, activities, events, attractions, FAQs, map pins and contact details.
-- **Contact details:** placeholders in `data/site.ts`. Replace the phone, email and Messenger links there.
+- **Contact buttons:** every message, call and email button opens one demo popup (`components/DemoDialog.tsx`). Its text and links are in `data/site.ts`.
 - **Before deploying:** set `NEXT_PUBLIC_SITE_URL` to the live address so link previews use the right URLs.
 - **Colors and type:** theme tokens in `app/globals.css`.
 - **Photos:** `public/images/CREDITS.md`. `scripts/fetch-photos.mjs` downloads and compresses them again.

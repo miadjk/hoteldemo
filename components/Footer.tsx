@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { contact, footerGroups, site } from "@/data/site";
+import { DemoTrigger } from "./DemoDialog";
 import { Logo } from "./Logo";
 
-const linkCls = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
+const linkCls = "inline-flex min-h-11 min-w-11 items-center underline-offset-4 hover:underline";
 
 export function Footer() {
   return (
@@ -27,9 +28,9 @@ export function Footer() {
         <div>
           <h2 className="text-2xl">Contact</h2>
           <ul className="mt-3">
-            <li><a href={contact.phone.href} className={linkCls}>{contact.phone.label}</a></li>
-            <li><a href={contact.email.href} className={linkCls}>{contact.email.label}</a></li>
-            <li><a href={contact.messenger.href} target="_blank" rel="noopener noreferrer" className={linkCls}>{contact.messenger.label}<span className="sr-only"> (opens in a new tab)</span></a></li>
+            {["Messenger", "Phone", "Email"].map((way) => (
+              <li key={way}><DemoTrigger className={linkCls}>{way}</DemoTrigger></li>
+            ))}
           </ul>
           <address className="mt-2 not-italic">{contact.address}</address>
           <p className="mt-5 border-t border-white/30 pt-4">{contact.note}</p>

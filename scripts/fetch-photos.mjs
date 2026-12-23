@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 
-// name, Pexels id, page slug, photographer, size, vertical crop anchor
+// name, Pexels id, page slug, photographer, size, crop anchor, area to cut from a 4000px-wide copy
 const photos = [
   ["hero-beach", 9140059, "wood-logs-on-the-beach", "Mark Escalante", "wide", "south"],
   ["resort-exterior", 14036481, "hotel-building-with-straw-roof-among-palm-trees", "Quang Nguyen Vinh", "wide"],
@@ -26,7 +26,7 @@ const photos = [
   ["seafood", 19316738, "seafood-grilling-at-barbecue", "Marcus Luu", "card"],
   ["bar", 19068966, "coconut-drink-on-hand", "Efecan Efe", "card"],
   ["surfing", 319898, "beach-fun-landscape-leisure", "Atlantic Ambience", "card"],
-  ["island-hopping", 28256589, "boats-in-the-side-of-the-beach", "Darwin Frivaldo", "card"],
+  ["island-hopping", 16812195, "top-view-of-a-coastline-with-boats-in-philippines", "Ferdie Cayanga", "card", "centre", { left: 300, top: 720, width: 1800, height: 1350 }],
   ["spa", 7796159, "bottle-with-dropper-and-rolled-face-towels-on-a-wooden-tray", "Alesia Kozik", "card"],
   ["kids", 7862532, "photo-of-kids-playing-with-sand", "Kindel Media", "card"],
   ["wedding", 10744427, "beach-wedding-setting", "Miriam Salgado", "card"],
@@ -38,12 +38,13 @@ const sizes = { wide: [1920, 1080], card: [1000, 750] };
 const force = process.argv.includes("--force");
 mkdirSync("public/images/og", { recursive: true });
 
-await Promise.all(photos.map(async ([name, id, , , size, position = "centre"]) => {
+await Promise.all(photos.map(async ([name, id, , , size, position = "centre", area]) => {
   const file = `public/images/${name}.webp`;
   if (existsSync(file) && !force) return;
-  const res = await fetch(`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=srgb&w=${size === "wide" ? 2400 : 1500}`);
+  const res = await fetch(`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=srgb&w=${area ? 4000 : size === "wide" ? 2400 : 1500}`);
   if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-  const input = Buffer.from(await res.arrayBuffer());
+  const original = Buffer.from(await res.arrayBuffer());
+  const input = area ? await sharp(original).extract(area).toBuffer() : original;
   const [width, height] = sizes[size];
   await sharp(input).rotate().resize(width, height, { fit: "cover", position }).webp({ quality: 74, effort: 6 }).toFile(file);
   if (share.includes(name)) await sharp(input).rotate().resize(1200, 630, { fit: "cover", position }).jpeg({ quality: 78, mozjpeg: true }).toFile(`public/images/og/${name}.jpg`);

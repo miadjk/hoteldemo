@@ -33,7 +33,7 @@ export default function Rooms() {
               </dl>
               <ul className="mt-5 grid gap-2">
                 {r.inclusions.map((x) => (
-                  <li key={x} className="flex gap-3"><Icon name="check" className="size-6 text-ocean" />{x}</li>
+                  <li key={x} className="flex gap-3"><Icon name="check" className="size-6 text-palm" />{x}</li>
                 ))}
               </ul>
               <Button href={`/rooms/${r.slug}/`} className="mt-7">View {r.name}</Button>

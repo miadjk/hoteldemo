@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Button, TextLink } from "@/components/Button";
+import { Button, DemoButton, TextLink } from "@/components/Button";
 import { CallToAction } from "@/components/CallToAction";
 import { Carousel } from "@/components/Carousel";
 import { Icon } from "@/components/Icon";
@@ -12,7 +12,7 @@ import { menu } from "@/data/dining";
 import { peso } from "@/data/rates";
 import { rooms } from "@/data/rooms";
 import { pageMeta } from "@/data/seo";
-import { contact, highlights, site } from "@/data/site";
+import { highlights, site } from "@/data/site";
 
 export const metadata: Metadata = {
   ...pageMeta("Beach resort in Mati City, Davao Oriental", site.description, "/"),
@@ -31,7 +31,7 @@ export default function Home() {
           <h1 className="title-xl mx-auto max-w-4xl">Where Mati slows down to the pace of the tide</h1>
           <p className="mx-auto mt-5 max-w-xl text-lg">Garden rooms, a villa by the sea and fish straight off the coals, on the Pacific side of Davao Oriental.</p>
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href={contact.messenger.href} icon="message">Message Us to Book</Button>
+            <DemoButton icon="message">Message Us to Book</DemoButton>
             <Button href="/rooms/" variant="outline">See the rooms</Button>
           </div>
         </div>
@@ -42,7 +42,7 @@ export default function Home() {
         <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-14">
           {highlights.map((h) => (
             <li key={h.title} className="flex gap-5 border-t border-sand pt-6">
-              <Icon name={h.icon} className="size-10 text-ocean" />
+              <Icon name={h.icon} className="size-10 text-palm" />
               <div>
                 <h2 className="text-2xl">{h.title}</h2>
                 <p className="mt-1.5">{h.text}</p>

@@ -1,4 +1,5 @@
 import { CallToAction } from "@/components/CallToAction";
+import { DemoTrigger } from "@/components/DemoDialog";
 import { Icon, type IconName } from "@/components/Icon";
 import { Heading, PageIntro } from "@/components/Section";
 import { faqs } from "@/data/faqs";
@@ -7,10 +8,10 @@ import { contact } from "@/data/site";
 
 export const metadata = pageMeta("Location and contact", "Find Mati City on the map, see how to get here from Davao City, and read answers to common questions.", "/contact/", "resort-exterior");
 
-const ways: { icon: IconName; title: string; label: string; href: string; external?: boolean }[] = [
-  { icon: "message", title: "Messenger", label: contact.messenger.label, href: contact.messenger.href, external: true },
-  { icon: "phone", title: "Phone", label: contact.phone.label, href: contact.phone.href },
-  { icon: "mail", title: "Email", label: contact.email.label, href: contact.email.href },
+const ways: { icon: IconName; title: string; label: string }[] = [
+  { icon: "message", title: "Messenger", label: "Send a message" },
+  { icon: "phone", title: "Phone", label: "Call the front desk" },
+  { icon: "mail", title: "Email", label: "Write to us" },
 ];
 
 const directions = [
@@ -27,11 +28,10 @@ export default function Contact() {
         <ul className="grid border-t border-sand md:grid-cols-3">
           {ways.map((w) => (
             <li key={w.title} className="border-b border-sand md:not-last:border-r">
-              <a href={w.href} {...(w.external && { target: "_blank", rel: "noopener noreferrer" })} className="flex h-full items-center gap-4 px-4 py-6 transition-colors hover:bg-sand-soft md:flex-col md:py-10 md:text-center">
-                <Icon name={w.icon} className="size-8 text-ocean" />
+              <DemoTrigger className="flex size-full items-center gap-4 px-4 py-6 text-left transition-colors hover:bg-sand-soft md:flex-col md:py-10 md:text-center">
+                <Icon name={w.icon} className="size-8 text-palm" />
                 <span className="min-w-0"><span className="block font-serif text-2xl font-medium">{w.title}</span><span className="block break-words text-palm underline underline-offset-4">{w.label}</span></span>
-                {w.external && <span className="sr-only">(opens in a new tab)</span>}
-              </a>
+              </DemoTrigger>
             </li>
           ))}
         </ul>

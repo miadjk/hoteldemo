@@ -17,7 +17,6 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6.5rem;
     -webkit-text-size-adjust: 100%;
   }
   html:has(dialog[open]) {
@@ -32,6 +31,11 @@
   h3 {
     @apply font-serif font-medium text-balance;
     line-height: 1.08;
+  }
+  /* Keeps jump targets and focused items clear of the sticky header and mobile bar.
+     Not scroll-padding on html: that also scrolls the page when a header button gets focus. */
+  :is(main, footer) :is([id], a, button, summary) {
+    scroll-margin-block: 6.5rem 5rem;
   }
   p {
     text-wrap: pretty;

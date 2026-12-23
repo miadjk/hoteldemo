@@ -27,7 +27,7 @@ The photos set a mood. They do not show Cho Hotel & Resort, which is fictional, 
 | seafood.webp | Marcus Luu | https://www.pexels.com/photo/seafood-grilling-at-barbecue-19316738/ |
 | bar.webp | Efecan Efe | https://www.pexels.com/photo/coconut-drink-on-hand-19068966/ |
 | surfing.webp | Atlantic Ambience | https://www.pexels.com/photo/beach-fun-landscape-leisure-319898/ |
-| island-hopping.webp | Darwin Frivaldo | https://www.pexels.com/photo/boats-in-the-side-of-the-beach-28256589/ |
+| island-hopping.webp | Ferdie Cayanga | https://www.pexels.com/photo/top-view-of-a-coastline-with-boats-in-philippines-16812195/ |
 | spa.webp | Alesia Kozik | https://www.pexels.com/photo/bottle-with-dropper-and-rolled-face-towels-on-a-wooden-tray-7796159/ |
 | kids.webp | Kindel Media | https://www.pexels.com/photo/photo-of-kids-playing-with-sand-7862532/ |
 | wedding.webp | Miriam Salgado | https://www.pexels.com/photo/beach-wedding-setting-10744427/ |

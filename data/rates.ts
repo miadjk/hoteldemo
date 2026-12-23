@@ -12,7 +12,7 @@ export const dayTour = {
 export const cottages = [
   { label: "Kubo", detail: "Up to 6 people, table and benches", price: 800 },
   { label: "Payag", detail: "Up to 12 people, grill and sink", price: 1500 },
-  { label: "Beach pavilion", detail: "Up to 30 people, lights and power outlets", price: 3500 },
+  { label: "Beach pavilion", detail: "Up to 60 people, lights and power outlets", price: 3500 },
 ];
 
 export const entrance = [

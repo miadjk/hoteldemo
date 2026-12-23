@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { contact, navLeft, navRight, type NavLink } from "@/data/site";
-import { BookingLinks, Button } from "./Button";
+import { navLeft, navRight, type NavLink } from "@/data/site";
+import { BookingLinks, DemoButton } from "./Button";
+import { DemoTrigger } from "./DemoDialog";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
 
@@ -67,12 +68,12 @@ export function Header() {
             </ul>
           </nav>
           <div className="hidden md:block">
-            <Button href={contact.messenger.href} className="whitespace-nowrap px-4!">Message Us to Book</Button>
+            <DemoButton className="whitespace-nowrap px-4!">Message Us to Book</DemoButton>
           </div>
-          <a href={contact.phone.href} className="-mr-2 inline-flex size-12 items-center justify-center md:hidden">
+          <DemoTrigger className="-mr-2 inline-flex size-12 items-center justify-center md:hidden">
             <Icon name="phone" />
             <span className="sr-only">Call us</span>
-          </a>
+          </DemoTrigger>
         </div>
       </div>
 

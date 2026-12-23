@@ -1,11 +1,10 @@
-import { Button } from "@/components/Button";
+import { DemoButton } from "@/components/Button";
 import { CallToAction } from "@/components/CallToAction";
 import { Photo } from "@/components/Photo";
 import { PageIntro } from "@/components/Section";
 import { events } from "@/data/events";
 import { peso } from "@/data/rates";
 import { pageMeta } from "@/data/seo";
-import { contact } from "@/data/site";
 
 export const metadata = pageMeta("Events", "Sample packages for beach weddings, birthdays and company outings at Cho Hotel & Resort in Mati City.", "/events/", "wedding");
 
@@ -21,7 +20,7 @@ export default function Events() {
               <div className={i % 2 ? "lg:col-span-6" : "lg:col-span-5"}>
                 <h2 className="title-lg">{e.title}</h2>
                 <p className="mt-4 text-lg">{e.intro}</p>
-                <Button href={contact.messenger.href} variant="outline" icon="message" className="mt-6">Ask about {e.title.toLowerCase()}</Button>
+                <DemoButton variant="outline" icon="message" className="mt-6">Ask about {e.title.toLowerCase()}</DemoButton>
               </div>
             </div>
             <div className="mt-10 grid gap-6 md:grid-cols-2">

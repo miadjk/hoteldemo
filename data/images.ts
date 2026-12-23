@@ -24,7 +24,7 @@ export const images = {
   seafood: { ...card, alt: "Squid and shellfish turned with tongs on a small charcoal grill" },
   bar: { ...card, alt: "Hand holding a fresh green coconut with a straw under palm trees" },
   surfing: { ...card, alt: "Surfer walking along the edge of the water with a board under one arm" },
-  "island-hopping": { ...card, alt: "Outrigger boats resting in the shallows of a sandy beach" },
+  "island-hopping": { ...card, alt: "White outrigger boats seen from above, moored in clear turquoise water beside a sandy beach" },
   spa: { ...card, alt: "Massage oil, rolled towels and a wooden brush on a tray" },
   kids: { ...card, alt: "Three children digging in the sand beside the sea" },
   wedding: { ...card, alt: "Wooden chairs and a white draped arch set for a wedding on the sand" },

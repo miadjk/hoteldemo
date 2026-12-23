@@ -17,13 +17,17 @@ export const promo = {
 };
 
 export const contact = {
-  note: "Sample contact details. Cho is a fictional resort, so these do not reach anyone.",
-  phone: { label: "0900 000 0000", href: "tel:+639000000000" },
-  email: { label: "hello@cho-resort.example", href: "mailto:hello@cho-resort.example" },
-  // Hyphens are not allowed in real page usernames, so this cannot open a stranger's page.
-  messenger: { label: "m.me/your-page-here", href: "https://m.me/your-page-here" },
+  note: "Cho is a fictional resort, so these do not reach a real front desk.",
   address: "Sample address, Mati City, Davao Oriental",
   hours: "Front desk: 7:00 AM to 9:00 PM",
+};
+
+/** Shown by every message, call and email button. See components/DemoDialog.tsx. */
+export const demo = {
+  title: "This is a demo website",
+  text: "Cho Hotel & Resort is a concept, so bookings are not available. Want a website like this for your hotel or resort? Let's talk.",
+  contact: { label: "Contact Camille", href: "mailto:atibagos.camille10@gmail.com?subject=Website%20inquiry" },
+  portfolio: { label: "View portfolio", href: "https://who-is-cho.vercel.app/" },
 };
 
 export type NavLink = { label: string; href: string };
@@ -74,7 +78,7 @@ export const footerGroups: { title: string; links: NavLink[] }[] = [
 export const highlights = [
   { icon: "wave", title: "On the shore", text: "Sand begins where the garden path ends." },
   { icon: "pool", title: "Open-air pool", text: "A shallow end for children, shade on both sides." },
-  { icon: "fish", title: "Grilled to order", text: "Fish by weight, cooked over coconut charcoal." },
+  { icon: "fish", title: "Grilled to order", text: "Pick your fish and have it cooked over coconut charcoal." },
   { icon: "board", title: "Boards for hire", text: "Surf and skim lessons by the hour." },
   { icon: "boat", title: "Island days", text: "Small boat trips out to Pujada Bay." },
   { icon: "leaf", title: "Hilot by the garden", text: "Traditional Filipino massage in a quiet hut." },

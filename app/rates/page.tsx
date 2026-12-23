@@ -71,7 +71,7 @@ export default function Rates() {
         <Block id="day-tour" title="Day tour" intro={
           <>
             <p>{dayTour.hours}. Each ticket includes:</p>
-            <ul className="mt-4 grid gap-2">{dayTour.includes.map((x) => <li key={x} className="flex gap-3"><Icon name="check" className="size-6 text-ocean" />{x}</li>)}</ul>
+            <ul className="mt-4 grid gap-2">{dayTour.includes.map((x) => <li key={x} className="flex gap-3"><Icon name="check" className="size-6 text-palm" />{x}</li>)}</ul>
           </>
         }><RateList rows={dayTour.rows} /></Block>
         <Block id="cottages" title="Cottages" intro={<p>Rented for the day, {dayTour.hours}. {rateNotes[3]}</p>}><RateList rows={cottages} /></Block>

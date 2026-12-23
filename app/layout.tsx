@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import type { ReactNode } from "react";
+import { DemoProvider } from "@/components/DemoDialog";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { MobileBar } from "@/components/MobileBar";
@@ -25,11 +26,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-PH" className={`${serif.variable} ${sans.variable}`} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed! focus:top-3 focus:left-3 focus:z-50 focus:bg-palm focus:px-5! focus:py-3! focus:font-bold focus:text-white">Skip to content</a>
-        <Promo />
-        <Header />
-        <main id="main" tabIndex={-1} className="outline-none">{children}</main>
-        <Footer />
-        <MobileBar />
+        <DemoProvider>
+          <Promo />
+          <Header />
+          <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+          <Footer />
+          <MobileBar />
+        </DemoProvider>
       </body>
     </html>
   );
